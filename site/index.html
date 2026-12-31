@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gyana y Gastón</title>
+<meta name="description" content="9 de mayo de 2027, Casas Viejas, Malagueño">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#6d6e4c">
+<link rel="icon" type="image/png" href="estrella.png">
+<!-- __SITE_URL__ is filled in by the GitHub workflow: WhatsApp needs a full address -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gyana &amp; Gastón · ¡Nos casamos!">
+<meta property="og:description" content="9 de mayo de 2027, Casas Viejas, Malagueño">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Colours sampled from the Figma file: olive, wine, rose, sand, tan */
+:root{color-scheme:light;--olive:#484831;--wine:#592b39;--rose:#b5949a;--sand:#c4b3a0;--tan:#b79574;--paper:#c6b29a;--cream:#e2d2bd}
+@font-face{font-family:Inknut;src:url(inknut-antiqua-latin-300-normal.woff2);font-weight:300;font-display:swap}
+@font-face{font-family:Inknut;src:url(inknut-antiqua-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Inknut;src:url(inknut-antiqua-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Baskervville;src:url(baskervville-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Baskervville;src:url(baskervville-latin-500-normal.woff2);font-weight:500;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#5f5f42;color:var(--wine);font:500 19px/1.4 Baskervville,Baskerville,Georgia,serif;letter-spacing:.03em;overflow-x:clip}
+#felt{position:fixed;inset:0 0 -12vh;z-index:-1;background:linear-gradient(rgba(151,153,116,.42),rgba(75,74,50,.1) 70%),url(verde.webp) 0 0/360px}
+h1,h2,h3,p,ul{margin:0;padding:0}h2,h3,b,.ink{font-family:Inknut,"Baskervville",Georgia,serif}
+h2{font-weight:400;font-size:40px;line-height:1.35;letter-spacing:0}
+b{font-weight:500;letter-spacing:.01em}
+/* Torn paper: the edges come from the sheet, the inside from its grain */
+.paper{position:relative;padding:30px clamp(22px,6vw,30px) 34px}
+.paper::before,.paper::after{content:"";position:absolute}
+.paper::before{inset:22px;z-index:-1;background:url(grano.webp) 0 0/210px}
+.paper::after{inset:0;z-index:-2;filter:drop-shadow(0 5px 6px rgba(33,32,18,.6));border:24px solid transparent;border-image:url(papel.webp) 72 stretch}
+.paper{isolation:isolate;background:linear-gradient(var(--paper),var(--paper)) center/calc(100% - 24px) calc(100% - 24px) no-repeat}
+.btn{display:flex;align-items:center;justify-content:center;width:fit-content;min-width:200px;min-height:48px;margin:20px auto 0;padding:9px 20px;border:0;border-radius:7px;background:var(--wine);color:var(--sand);font:400 clamp(16px,4.850vw,19px)/1.25 Baskervville,Georgia,serif;letter-spacing:.03em;text-align:center;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.seal{position:absolute;display:grid;place-content:center;width:86px;height:86px;border-radius:50%;background:var(--wine);color:var(--cream);text-align:center;font-size:18px;line-height:1.15}
+.seal::before{content:"";position:absolute;inset:-6px;border:1.2px dashed var(--wine);border-radius:50%}
+.guarda{display:block;width:198px;height:auto;margin:auto}
+.down{display:flex;flex-direction:column;align-items:center;gap:0;min-height:64px;margin:0 auto;padding:4px 24px;border:0;background:none;color:var(--cream);font:500 18px/1.2 Baskervville,Georgia,serif;letter-spacing:.03em;cursor:pointer}
+.down svg{width:38px;height:30px;animation:bob 1.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(9px)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="felt"></div>
+<style>
+.stage{height:100vh;height:100svh;display:grid;grid-template-rows:minmax(52px,1fr) auto minmax(72px,1fr);justify-items:center;overflow:hidden}
+.step:not(.flip){touch-action:none}
+.hello{align-self:center;font-size:40px;font-weight:400;line-height:1.2;color:var(--sand);letter-spacing:.01em;transition:opacity .4s}
+.card{--w:min(96vw,440px);width:var(--w);height:min(calc(var(--w)*1.55),calc(100vh - 150px));height:min(calc(var(--w)*1.55),calc(100svh - 150px));perspective:1500px;position:relative;z-index:1}
+.turn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.25,1)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg)}
+.flip .turn{transform:rotateY(180deg)}.flip .hello{opacity:0}
+.front{align-items:center;padding:clamp(18px,4svh,42px) 26px 28px;gap:clamp(6px,2.4svh,28px)}
+h1{display:flex;align-items:baseline;justify-content:center;gap:.28em;font-weight:500;font-size:clamp(34px,11.300vw,51px);line-height:1.1;letter-spacing:.03em;white-space:nowrap}
+h1 img{height:.8em;transform:translateY(.24em)}
+.pic{flex:1;min-height:0;width:100%;position:relative}
+.pic img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%}
+.back{justify-content:center;padding:clamp(34px,8svh,72px) 38px 26px}
+.back h2{margin-left:-14px;font-size:clamp(31px,9.200vw,38px)}
+.back p{margin-top:clamp(8px,1.900svh,18px)}
+.lead{font-size:clamp(18px,min(5.800vw,3svh),24px);line-height:1.35}
+.back .date{line-height:1.5;margin-top:clamp(15px,3.800svh,34px)}.date b{font-size:clamp(16px,4.900vw,21px);letter-spacing:0;white-space:nowrap}
+.sign{display:flex;flex-direction:column;font-size:21px;font-weight:400}.sign span:last-child{align-self:flex-end}
+.hug{align-self:flex-end;height:auto;width:clamp(70px,13svh,104px);margin:4px 30px 0 0}
+.date-seal{position:absolute;top:-52px;right:6px;width:104px;height:auto}
+@media(max-height:600px){.date-seal{width:86px;top:-48px;right:2px}.back{padding-block:36px 22px}}
+</style>
+<section class="intro" id="s1"><div class="stage" id="stage">
+<p class="hello ink">¡Nos casamos!</p>
+<div class="card"><div class="turn">
+<div class="face front paper">
+<h1><span>Gyana</span><img src="y.png" alt="y"><span>Gastón</span></h1>
+<div class="pic"><img src="beso.webp" width="1000" height="1222" alt="Grabado antiguo de una pareja besándose en un bosque, rodeada de liebres"></div>
+</div>
+<div class="face back paper">
+<img class="date-seal" src="sello.png" width="330" height="330" alt="9.5.27">
+<h2>¡Nos casamos!</h2>
+<p class="lead">Queremos que seas parte del día en que empezamos a escribir nuestra historia como matrimonio.</p>
+<p class="date"><b>Domingo 9 de mayo de 2027</b><br>Casas Viejas, Malagueño</p>
+<p class="sign ink"><span>Con cariño,</span><span>Gyana y Gastón</span></p>
+<img class="hug" src="abrazo.webp" width="348" height="280" alt="">
+</div>
+</div></div>
+<button class="down" id="go1" style="align-self:center"><span>Deslizá hacia abajo</span><svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l13 13L32 8"/></svg></button>
+</div></section>
+
+<style>
+main{width:min(94vw,440px);margin:auto;padding:14px 0 56px;display:grid;gap:14px}
+main>.guarda{margin-block:14px}
+main p{font-size:20px;line-height:1.35}
+.day{font-size:21px!important;margin-top:2px}
+.line{list-style:none;margin:26px 0 8px 14px;padding:2px 0 2px 26px;border-left:2px dotted var(--wine);display:grid;gap:16px}
+.line li{position:relative;line-height:1.25;font-size:clamp(17px,5.100vw,20px)}
+.line li::before{content:"";position:absolute;left:-32px;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--wine)}
+.line b{font-size:1em;font-weight:400;margin-right:8px;white-space:nowrap}
+.line .big{font-size:25px;line-height:1.3}.line .big b{display:block;font-size:31px;font-weight:500;line-height:1.25}.line .big::before{left:-36px;top:13px;width:18px;height:18px}
+.foot{margin-top:16px;text-align:center;font-size:18px!important}
+.punt{color:var(--cream);text-align:center;margin:12px 0 4px;font:500 clamp(15px,4.350vw,18px)/1.5 Inknut,Georgia,serif!important;letter-spacing:.01em}
+.place{display:block;font-size:clamp(16px,4.800vw,22px);line-height:1.4;letter-spacing:0;white-space:nowrap;margin:4px 0 8px}
+.good{margin-top:14px!important}
+.dress h2{font-size:clamp(25px,7.700vw,36px);white-space:nowrap}.dress div{display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,32vw,140px);gap:12px;align-items:center;margin-top:8px}
+.scarf{display:block;width:100%;height:auto}
+</style>
+<main>
+<img class="guarda" id="s2" src="guarda.png" width="792" height="147" alt="">
+<section><div class="paper">
+<h2>El día</h2>
+<p class="day">9 de mayo de 2027</p>
+<ul class="line"><li><b>13:30 hs</b>llegada</li><li class="big"><b>14:00 hs</b>ceremonia civil</li><li><b>22:00 hs</b>fin de la fiesta</li></ul>
+<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Casamiento%20de%20Gyana%20y%20Gast%C3%B3n&amp;dates=20270509T133000/20270509T220000&amp;ctz=America/Argentina/Cordoba&amp;details=13%3A30%20hs%20llegada%20de%20los%20invitados.%2014%3A00%20hs%20ceremonia%20civil.&amp;location=Casas%20Viejas%20Campo%20de%20Eventos%2C%20Malague%C3%B1o%2C%20C%C3%B3rdoba">Agendar en Google Calendar</a>
+<p class="foot">Con comida y bebida todo el día</p>
+</div><p class="punt">¡Te pedimos puntualidad!</p></section>
+<section class="paper">
+<h2>El lugar</h2>
+<b class="place">Casas Viejas</b>
+<p>Colectora de Au. Córdoba-Carlos Paz km&nbsp;7.2, Malagueño</p>
+<p class="good">Tiene estacionamiento y espacios cubiertos.</p>
+<a class="btn" href="https://www.google.com/maps?cid=18120824305741771911">Cómo llegar</a>
+</section>
+<section class="paper dress">
+<h2>Vestimenta formal</h2>
+<div><p>Parte de la ceremonia es al aire libre. ¡Acordate de ver el pronóstico!</p>
+<img class="scarf" src="abrigo.webp" width="338" height="250" alt=""></div>
+</section>
+<img class="guarda" src="guarda.png" width="792" height="147" alt="">
+
+<style>
+
+.cost{margin-top:10px}.cost strong{display:block;font-weight:400;font-size:clamp(36px,10.500vw,44px);line-height:1.35}.cost strong span{font:400 .86em/1 Inknut,Georgia,serif;letter-spacing:0}
+.sep{display:flex;align-items:center;gap:14px;margin:24px 0 20px}.sep::before,.sep::after{content:"";flex:1;border-top:2px dotted var(--wine)}.sep img{width:34px;height:auto}
+.due{margin-top:14px}.due b{white-space:nowrap}
+.after{margin-top:20px!important}.after b{font-size:.95em}
+.alias{font-size:19px!important}.alias b{display:block;font-size:clamp(20px,6vw,25px);font-weight:400;line-height:1.4;overflow-wrap:anywhere}
+.pay .btn{margin-top:14px}
+</style>
+<section class="paper pay">
+<h2>La tarjeta</h2>
+<p class="cost"><strong>$ <span>200.000</span></strong>Menú <b>por persona</b></p>
+<p class="due">Tenés tiempo hasta el <b>martes 4 de mayo</b></p>
+<div class="sep"><img src="estrella.png" alt=""></div>
+<p class="alias">Alias para transferir<b id="alias">Muy pronto</b></p>
+<button class="btn" id="copy" hidden>Copiar alias</button>
+<p class="after">Después de pagar, <b>mandanos el comprobante</b> por WhatsApp, así lo registramos.</p>
+</section>
+<button class="down" data-to="s4" aria-label="Seguir a la última parte"><svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l13 13L32 8"/></svg></button>
+
+<style>
+.end{padding-bottom:40px}.end>p{margin-top:4px}
+.heart{margin:26px 0 24px;padding:30px 24px 32px;border-radius:7px;background:var(--wine);color:var(--cream);text-align:center;outline:2px dashed var(--sand);outline-offset:-11px}
+.heart img{display:block;width:36px;margin:0 auto 10px}.heart h3{font-weight:400;font-size:clamp(25px,7.600vw,33px);line-height:1.3;text-wrap:balance}.heart p{font-size:18px;margin-top:12px;text-wrap:balance}
+.wa h3{grid-column:1/-1;text-align:center;font-weight:500;font-size:clamp(18px,5.200vw,22px);line-height:1.4;margin-bottom:-12px}
+.gg{top:-26px;right:20px;width:92px;height:92px;grid-auto-flow:column;align-items:center;gap:3px;font-size:33px;transform:rotate(8deg)}.gg img{height:29px;width:auto;transform:translateY(5px)}#s4{padding-top:22px}
+.wa{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wa p{white-space:nowrap;font-size:clamp(16px,4.900vw,20px)!important;grid-column:1/-1;margin:0;text-align:center}.wa .btn{width:100%;min-width:0;margin:0}
+</style>
+<section id="s4">
+<div class="paper end">
+<span class="seal gg" role="img" aria-label="G y G">G<img src="y2.png" alt="">G</span>
+<h2>¿Venís?</h2>
+<p>Nuestra wedding planner te va a contactar para confirmar y preguntarte por alergias.</p>
+<div class="heart"><img src="estrella2.png" alt=""><h3>Lo más importante es que estés.</h3><p>Si hay algún impedimento, escribinos y nos ocupamos de arreglarlo.</p></div>
+<div class="wa"><h3>¿Dudas?</h3><p>Mandanos un WhatsApp</p>
+<a class="btn" href="https://wa.me/5493516317173" aria-label="Escribirle a Gyana por WhatsApp">Gyana</a>
+<a class="btn" href="https://wa.me/5492804540562" aria-label="Escribirle a Gastón por WhatsApp">Gastón</a></div>
+</div>
+</section>
+</main>
+
+<script>
+{
+// Completar el alias; el botón "Copiar alias" aparece solo
+const ALIAS='gyana.selene.crippa';
+const $=i=>document.getElementById(i),stage=$('stage');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const to=y=>scrollTo({top:y,behavior:calm?'auto':'smooth'}),main=document.querySelector('main');
+// Card: the first swipe (or wheel, arrow key, tap on the arrow) only turns it. Then the page scrolls normally.
+// Swiping down at the very top turns it back.
+const flipped=()=>stage.classList.contains('flip');let quiet=0;
+const turn=on=>{if(on!==flipped()){stage.classList.toggle('flip',on);quiet=Date.now()+700}};
+stage.classList.add('step');
+{let y0=null,lock=false;
+stage.addEventListener('touchstart',e=>{const one=e.touches.length===1;lock=one&&!flipped();y0=one&&(lock||scrollY<=2)?e.touches[0].clientY:null},{passive:true});
+stage.addEventListener('touchmove',e=>{if(e.touches.length>1)return;if(lock&&e.cancelable)e.preventDefault();if(y0===null)return;
+  const d=y0-e.touches[0].clientY;if(lock&&d>16){y0=null;turn(true)}else if(!lock&&d<-40&&scrollY<=2){y0=null;turn(false)}},{passive:false})}
+addEventListener('wheel',e=>{if(scrollY>2)return;if(Date.now()<quiet){e.preventDefault();return}
+  if(!flipped()&&e.deltaY>0){e.preventDefault();turn(true)}else if(flipped()&&e.deltaY<0)turn(false)},{passive:false});
+addEventListener('keydown',e=>{if(!flipped()&&scrollY<=2&&(['ArrowDown','PageDown'].includes(e.key)||e.key===' '&&e.target===document.body)){e.preventDefault();turn(true)}});
+addEventListener('scroll',()=>{if(scrollY>10)turn(true)},{passive:true});
+$('go1').onclick=()=>flipped()?to(main.offsetTop):turn(true);
+for(const b of document.querySelectorAll('[data-to]'))b.onclick=()=>to($(b.dataset.to).offsetTop);
+if(ALIAS){const a=$('alias'),c=$('copy');a.textContent=ALIAS;c.hidden=false;let t;
+  const done=()=>{c.textContent='¡Alias copiado!';clearTimeout(t);t=setTimeout(()=>c.textContent='Copiar alias',2500)};
+  const pick=()=>{const r=document.createRange();r.selectNodeContents(a);const g=getSelection();g.removeAllRanges();g.addRange(r)};
+  // Tapping the button or the alias itself copies it; if the phone refuses, the alias is left selected
+  c.onclick=a.onclick=()=>{const old=()=>{pick();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok)done()};
+    navigator.clipboard?.writeText?navigator.clipboard.writeText(ALIAS).then(done,old):old()}}
+}
+</script>
+</body>
+</html>
